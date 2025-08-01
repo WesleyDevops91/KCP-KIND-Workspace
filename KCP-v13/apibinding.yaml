@@ -6,4 +6,4 @@ spec:
   reference:
     export:
       name: webapp.example.com
-      path: root:cloudflare
+      path: root:cloudflare-provider

@@ -1,0 +1,9 @@
+apiVersion: workload.kcp.io/v1alpha1
+kind: WorkloadCluster
+metadata:
+  name: kcp-v13-demo
+spec:
+  kubeconfig:
+    secretRef:
+      name: kind-cluster-kubeconfig
+      key: value
