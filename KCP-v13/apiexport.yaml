@@ -1,0 +1,11 @@
+apiVersion: apis.kcp.io/v1alpha2
+kind: APIExport
+metadata:
+  name: webapp.example.com
+spec:
+  resources:
+    - group: webapp.example.com
+      name: applications
+      schema: v1.applications.webapp.example.com
+      storage:
+        crd: {}

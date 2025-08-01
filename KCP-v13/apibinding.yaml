@@ -1,0 +1,9 @@
+apiVersion: apis.kcp.io/v1alpha2
+kind: APIBinding
+metadata:
+  name: webapp.example.com
+spec:
+  reference:
+    export:
+      name: webapp.example.com
+      path: root:cloudflare

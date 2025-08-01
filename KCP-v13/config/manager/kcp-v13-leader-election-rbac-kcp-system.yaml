@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kcp-v13-leader-election-role
+  namespace: kcp-system
+rules:
+- apiGroups: ["coordination.k8s.io"]
+  resources: ["leases"]
+  verbs: ["get", "watch", "list", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kcp-v13-leader-election-rolebinding
+  namespace: kcp-system
+subjects:
+- kind: ServiceAccount
+  name: kcp-v13-controller-manager
+  namespace: kcp-system
+roleRef:
+  kind: Role
+  name: kcp-v13-leader-election-role
+  apiGroup: rbac.authorization.k8s.io
